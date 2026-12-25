@@ -20,6 +20,7 @@ them are deductions.
 |---|---|---|
 | (always) | 824CEE50 | Accepts the installed data as folders, the way Xenia keeps it |
 | (always) | 8274A5A4, 8274A5A8 | Stops the interior camera from shaking (see below) |
+| (always) | 825ECF78 | Opening Uplay from the player panel does nothing (see below) |
 | `offline` | 828EAF9C | Shows *Play offline* |
 | `offline` | 82CC34C8, 82CC34F8 | Offline mode even when a profile exists |
 | `exito` | 834756C0 | Local services answer success; `GetOrCreatePlayer` gives a fixed local player ID |
@@ -39,6 +40,12 @@ two, whole and fraction, so that the GPU does not round it: 80 km away from the 
 wheel, the mirrors and the needles shake. The two words swap the registers of the rounding and the subtraction, as the other functions that
 do the same (8256E828, 833DF740) already have them. Checked in the PC translation of the game, with the same two
 instructions swapped; not yet in Xenia.
+
+### Uplay
+
+The player panel (right stick click) has an Uplay entry. 825ECF78 starts another program of the disc, `uplaybrowser.xex`,
+and never expects to come back. Its servers are gone, so the function now returns at once and the game goes on. The same
+skip was seen working in the PC build of the Switch port; the patch itself has not been tried in Xenia.
 
 ### Rewards
 

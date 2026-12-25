@@ -23,6 +23,9 @@ Not tested in the game: cars bought after the first one, kits paid with money, l
 after *Meet Zoe*. Not done: PvP and faction missions (they need other players) and the experience of driving skills.
 There is a single save slot.
 
+Two patches are always on: the interior camera no longer shakes (a bug of the original game), and the Uplay entry of the player panel
+does nothing instead of leaving the game. Both were seen working in PC translations of the game, not in Xenia.
+
 ## Use it on Xenia
 
 Your game must be this version: title ID `555308CB`, no title update. The patch file is tied to the module hash
@@ -104,6 +107,9 @@ primer kit del taller, estaciones de datos, y guardar y continuar.
 
 **Sin probar en el juego:** coches comprados después del primero, kits pagados con dinero, lugares, coleccionables y las
 misiones posteriores a *Meet Zoe*. **Sin hacer:** misiones contra otros jugadores y de facción.
+
+**Siempre activos:** la vista interior ya no tiembla (fallo del juego original) y abrir Uplay desde el panel del jugador no hace nada, en vez
+de sacarte del juego. Vistos en versiones convertidas a PC, no en Xenia.
 
 **En Xenia:**
 1. Instala los 5 paquetes de datos de los discos.
