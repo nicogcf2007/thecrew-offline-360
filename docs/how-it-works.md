@@ -19,6 +19,7 @@ them are deductions.
 | Argument of `parches.py` | Address | What it does |
 |---|---|---|
 | (always) | 824CEE50 | Accepts the installed data as folders, the way Xenia keeps it |
+| (always) | 8274A5A4, 8274A5A8 | Stops the interior camera from shaking (see below) |
 | `offline` | 828EAF9C | Shows *Play offline* |
 | `offline` | 82CC34C8, 82CC34F8 | Offline mode even when a profile exists |
 | `exito` | 834756C0 | Local services answer success; `GetOrCreatePlayer` gives a fixed local player ID |
@@ -29,6 +30,15 @@ them are deductions.
 | `cargar` | 82CC2FA8 → 82C2E030 | Loads `cache:\The Crew\1.gameSave` with the game's own save reader |
 
 The new routines live in 826240E0-826284BC, a function of 0x43DC bytes that nothing references.
+
+### The shaking interior camera
+
+This one is a bug of the game itself, not of the missing servers. Every moving part of the car sends its position split in
+two, whole and fraction, so that the GPU does not round it: 80 km away from the origin, a float moves in steps of 8 mm.
+8274A440 stores the two halves the wrong way round, so the part that keeps the precision is rounded, and inside the car the
+wheel, the mirrors and the needles shake. The two words swap the registers of the rounding and the subtraction, as the other functions that
+do the same (8256E828, 833DF740) already have them. Checked in the PC translation of the game, with the same two
+instructions swapped; not yet in Xenia.
 
 ### Rewards
 

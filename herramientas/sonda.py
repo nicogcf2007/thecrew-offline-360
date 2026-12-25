@@ -10,7 +10,13 @@ def abre():
     return k.OpenProcess(0x410,False,int(o.split('","')[1]))
 B=0x100000000;PC=os.environ.get('JUEGO')=='thecrew'
 class M:
-    def __init__(s):s.h=abre()
+    def __init__(s):
+        global B
+        s.h=abre()  # la base suele ser 0x100000000; si esta ocupada, ReXGlue usa la siguiente potencia de dos
+        for x in range(32,40):
+            B=1<<x
+            if not s.h or s.r(0x82000000,2)==b'MZ':break
+        else:B=0x100000000
     def r(s,a,n):
         if a>=0xE0000000 and not PC:a+=0x1000  # Xenia desplaza esta vista una pagina; ReXGlue no
         b=C.create_string_buffer(n);l=C.c_size_t()
