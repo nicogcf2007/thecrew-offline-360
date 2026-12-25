@@ -36,6 +36,11 @@ The original formula was on the server. Ours is a deduction from the game's own 
 per second for the level (capped at the mission's maximum) × the PvE factor × the medal, plus the mission's gifts. A level
 up also gives one upgrade point, like the game's own level-up function (83471C50).
 
+The medal is worked out from the points the mission ends with, with the game's own thresholds (829C8170: mission +0x364
+platinum, +0x368 gold, +0x36C silver, +0x370 bronze), and only in the missions that have one (8295CB60). Bronze pays ×1,
+silver ×1.05, gold ×1.1 and platinum ×1.15. Until 24 December 2026 the points themselves were taken for the medal, so the
+factor was whatever their last two bits said.
+
 Each mission also lists the skills it unlocks (+0x3A0, count in +0x3A4 >> 14). The server sent them back; without them
 there is no data station radar, no dealers and no events, and the story stops at *Find the Data Station*.
 
@@ -59,7 +64,7 @@ to the tuner.
 ## Useful addresses
 
 - Menu and connection state machine: 82CC3040. Offline success: 82CC2FA8. Failure: 82CC2748 (*Unable to load save*).
-- `ValidateMission` request: +0x28 player, +0x30 mission, +0x38 medal, +0x68 car model, +0x78 `CarBuyParams`. Answer:
+- `ValidateMission` request: +0x28 player, +0x30 mission, +0x38 points, +0x68 car model, +0x78 `CarBuyParams`. Answer:
   +0x20 mission, +0x28 level (0 = unchanged), +0x2C experience, +0x30 money, +0x34 credits, +0x38 upgrade points,
   +0xC8 car.
 - Player: +0x10 experience, +0x20 level, +0x68 money, +0x7C credits, +0x84 tokens, +0x4D0 upgrade points.
