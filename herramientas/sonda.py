@@ -8,7 +8,7 @@ def abre():
     n=os.environ.get('JUEGO','xenia_canary');o=subprocess.run(['tasklist','/fi','imagename eq %s.exe'%n,'/fo','csv','/nh'],capture_output=True,text=True).stdout
     if n not in o:return None
     return k.OpenProcess(0x410,False,int(o.split('","')[1]))
-B=0x100000000;PC=os.environ.get('JUEGO')=='thecrew'
+B=0x100000000;PC=os.environ.get('JUEGO','').startswith('thecrew')
 class M:
     def __init__(s):
         global B
